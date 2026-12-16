@@ -1,0 +1,90 @@
+/* =========================================================
+   꿀아이템 ITEMS_DATA
+   ---------------------------------------------------------
+   상품을 추가할 때는 아래 배열에 객체 하나만 붙이면 됩니다.
+   번호(no) · 사진(image) · 한줄요약(summary) · 링크(link) ·
+   대가성 고지(disclosure)가 카드에 자동으로 렌더링됩니다.
+
+   필드 설명
+   - no         : 영상에 노출하는 3자리 번호 (중복 금지)
+   - name       : 상품명
+   - brand      : 브랜드 / 판매처
+   - summary    : 카드에 보이는 한 줄 요약 (24자 안팎 권장)
+   - price      : 현재 판매가(원, 숫자)
+   - wasPrice   : 정가(원, 숫자) — 없으면 null
+   - image      : 사진 경로 (assets/ 아래)
+   - link       : 상품 페이지 주소 (지금은 공식몰 바로가기)
+   - linkType   : "official" | "affiliate"
+   - channel    : 판매처 이름
+   - category   : 분류 (검색·필터용)
+   - tags       : 검색 키워드
+   - specs      : [{label, value}] 상세 정보 표
+   - checkedAt  : 가격·정보 확인 날짜
+   - disclosure : 대가성 고지 (없으면 기본 문구 사용)
+   ========================================================= */
+window.ITEMS_DATA = [
+  {
+    no: "101",
+    name: "인디언 패턴 카본 전기요",
+    brand: "한일의료기",
+    summary: "침대에 깔면 그날 밤부터 포근한 카본 열선 전기요",
+    price: 49000,
+    wasPrice: 120000,
+    image: "assets/101.jpg",
+    link: "https://www.hanilmedical.kr/product/%EC%9D%B8%EB%94%94%EC%96%B8-%ED%8C%A8%ED%84%B4-%EC%B9%B4%EB%B3%B8-%EC%A0%84%EA%B8%B0%EC%9A%94/130/category/51/display/1/",
+    linkType: "official",
+    channel: "한일의료기 공식 온라인몰",
+    category: "겨울 침구",
+    tags: ["전기요", "전기장판", "카본", "탄소", "겨울", "침구", "이불", "한일의료기"],
+    specs: [
+      { label: "사이즈", value: "싱글 105×180cm · 더블(단일난방) 135×180cm" },
+      { label: "색상", value: "인디언 베이지 · 핑크 · 블루 · 그레이" },
+      { label: "정가 / 판매가", value: "120,000원 → 49,000원" },
+      { label: "배송", value: "무료배송" }
+    ],
+    checkedAt: "2026-12-17",
+    disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
+  },
+  {
+    no: "102",
+    name: "무릎 온열 찜질기",
+    brand: "한일의료기",
+    summary: "책상·소파에서 무릎만 따뜻하게, 착용형 온열 찜질기",
+    price: 44800,
+    wasPrice: 89800,
+    image: "assets/102.jpg",
+    link: "https://www.hanilmedical.kr/product/%EB%AC%B4%EB%A6%8E-%EC%98%A8%EC%97%B4-%EC%B0%9C%EC%A7%88%EA%B8%B0/117/category/51/display/1/",
+    linkType: "official",
+    channel: "한일의료기 공식 온라인몰",
+    category: "온열 찜질",
+    tags: ["무릎", "찜질기", "온열", "하운드투스", "겨울", "온열기"],
+    specs: [
+      { label: "구성", value: "무릎 착용형 찜질기 1개 (단일 상품)" },
+      { label: "정가 / 판매가", value: "89,800원 → 44,800원" },
+      { label: "배송", value: "무료배송" }
+    ],
+    checkedAt: "2026-12-17",
+    disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
+  },
+  {
+    no: "103",
+    name: "하운드투스 1인 온열 방석",
+    brand: "한일의료기",
+    summary: "앉는 순간 따뜻, 사무실 의자·차량에 두는 온열 방석",
+    price: 29800,
+    wasPrice: 49000,
+    image: "assets/103.jpg",
+    link: "https://www.hanilmedical.kr/product/%ED%95%98%EC%9A%B4%EB%93%9C%ED%88%AC%EC%8A%A4-1%EC%9D%B8-%EC%98%A8%EC%97%B4-%EB%B0%A9%EC%84%9D/169/category/51/display/1/",
+    linkType: "official",
+    channel: "한일의료기 공식 온라인몰",
+    category: "온열 방석",
+    tags: ["방석", "온열방석", "전기방석", "사무실", "차량", "하운드투스", "겨울"],
+    specs: [
+      { label: "색상", value: "블랙 · 네이비 · 그레이 · 레드" },
+      { label: "정가 / 판매가", value: "49,000원 → 29,800원" },
+      { label: "배송", value: "무료배송" }
+    ],
+    checkedAt: "2026-12-17",
+    disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
+  }
+];

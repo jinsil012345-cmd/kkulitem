@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700 900}
+@font-face{font-family:'Pretendard';src:url('./fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:630px;overflow:hidden;background:#1A1207;color:#FFF7EC;font-family:'Pretendard',sans-serif}
+.wrap{position:relative;width:100%;height:100%;padding:64px 68px;display:flex;flex-direction:column;justify-content:space-between}
+.hex{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='96' viewBox='0 0 56 96'%3E%3Cg fill='none' stroke='%23FFB21E' stroke-opacity='.18' stroke-width='1.6'%3E%3Cpath d='M14 32l14-8 14 8v16l-14 8-14-8z'/%3E%3Cpath d='M42 0l14-8M42 96l14 8M0 0l14-8M0 96l14 8'/%3E%3C/g%3E%3C/svg%3E");mask-image:radial-gradient(90% 90% at 88% 6%,#000,transparent 70%)}
+.top{display:flex;align-items:center;gap:12px;position:relative}
+.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#FFD260,#FFA400);color:#1A1207;display:grid;place-items:center;font-size:24px;font-weight:900}
+.brand{font-size:26px;font-weight:900;letter-spacing:-.02em}
+.mid{position:relative}
+.eyebrow{display:inline-block;font-size:18px;font-weight:700;color:#FFCE6A;background:rgba(255,178,30,.12);border:1px solid rgba(255,178,30,.3);padding:8px 16px;border-radius:999px}
+h1{font-size:76px;line-height:1.1;letter-spacing:-.045em;font-weight:900;margin-top:20px}
+h1 em{font-style:normal;color:#FFB21E}
+.srch{margin-top:26px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:9px 9px 9px 8px;width:700px}
+.srch .h{width:56px;height:56px;border-radius:999px;background:linear-gradient(150deg,#FFD464,#FFA400);color:#241604;display:grid;place-items:center;font-size:28px;font-weight:900}
+.srch .t{color:#8B7C6C;font-size:26px;font-weight:800}
+.srch .b{margin-left:auto;background:#1A1207;color:#FFE9BE;font-size:21px;font-weight:800;padding:15px 30px;border-radius:999px}
+.bot{display:flex;align-items:center;gap:14px;position:relative}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:10px 18px;font-size:19px;font-weight:800;color:#F1E3CE}
+.pill b{color:#FFB21E}
+.note{font-size:19px;color:#A79379;margin-left:auto}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="hex"></div>
+  <div class="top"><span class="mark">#</span><span class="brand">꿀아이템</span></div>
+  <div class="mid">
+    <span class="eyebrow">🎬 영상에 나온 그 번호, 여기서 바로</span>
+    <h1>번호 하나로<br>찾는 <em>쇼핑 링크</em></h1>
+    <div class="srch"><span class="h">#</span><span class="t">101, 313 또는 '전기요'</span><span class="b">찾기</span></div>
+  </div>
+  <div class="bot"><span class="pill"><b>101</b> 겨울 침구</span><span class="pill"><b>102</b> 온열 찜질</span><span class="pill"><b>103</b> 온열 방석</span><span class="note">번호만 알면 끝</span></div>
+</div>
+</body>
+</html>
