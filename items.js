@@ -176,5 +176,29 @@ window.ITEMS_DATA = [
     ],
     checkedAt: "2026-12-18",
     disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
+  },
+  {
+    no: "109",
+    name: "리나린 아이패드 탈부착 종이질감 필름 (메탈펜촉 포함)",
+    brand: "리나린",
+    summary: "붙이면 종이처럼 사각사각, 떼면 다시 선명한 화면",
+    price: 16390,
+    wasPrice: null,
+    image: "assets/109.jpg",
+    link: "https://www.coupang.com/vp/products/9440197256?itemId=28077019528&vendorItemId=88517693931",
+    linkType: "official",
+    channel: "쿠팡 (로켓배송)",
+    category: "태블릿 액세서리",
+    tags: ["종이질감 필름", "아이패드 종이질감", "애플펜슬", "메탈펜촉", "탈부착 필름", "필기감", "아이패드 액세서리", "리나린"],
+    specs: [
+      { label: "구성", value: "탈부착 종이질감 필름 1매 + 메탈 펜촉 포함" },
+      { label: "특징", value: "마그네틱 탈부착 — 필기할 땐 종이질감, 영상 볼 땐 선명한 화면" },
+      { label: "호환", value: "아이패드 기종별 옵션 선택 (구매 전 적용 모델 확인)" },
+      { label: "가격", value: "16,390원 (쿠팡 가격 추적 기준 · 14,750~16,390원 변동)" },
+      { label: "평점 / 리뷰", value: "5.0점 · 리뷰 142건+" },
+      { label: "배송", value: "로켓배송 (19,800원 이상 무료배송)" }
+    ],
+    checkedAt: "2026-12-18",
+    disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
   }
 ];
