@@ -248,5 +248,55 @@ window.ITEMS_DATA = [
     ],
     checkedAt: "2026-12-18",
     disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
+  },
+  {
+    no: "111",
+    name: "AURRA 휴대용 충전식 미니 밀봉기 실링기 (화이트, 1개)",
+    brand: "AURRA",
+    summary: "냉장고에 착 붙여 두고 과자봉지 한 번에 밀봉하는 미니 실링기",
+    price: 9600,
+    wasPrice: 9890,
+    image: "assets/111.jpg",
+    link: "https://www.coupang.com/vp/products/9445500448",
+    linkType: "official",
+    channel: "쿠팡 (로켓배송)",
+    category: "주방 가전",
+    tags: ["미니실링기", "미니 밀봉기", "과자 봉지 밀봉기", "과자봉지 밀봉기", "자석 실링기", "냉장고 자석", "LED 디스플레이", "충전식 실링기", "커팅 기능", "AURRA"],
+    specs: [
+      { label: "구성", value: "본체 1개 (화이트) · USB Type-C 충전" },
+      { label: "특징", value: "후면 자석으로 냉장고에 부착 · 숨겨진 커터로 개봉+밀봉 2in1 · LED 디스플레이 다단계(P1~P6) 조절" },
+      { label: "실링 폭", value: "원터치 약 10cm 열선" },
+      { label: "정가 / 판매가", value: "9,890원 → 9,600원 (3% 할인)" },
+      { label: "상품평", value: "185건" },
+      { label: "배송", value: "로켓배송 (19,800원 이상 무료배송)" },
+      { label: "쿠팡상품번호", value: "9445500448" }
+    ],
+    checkedAt: "2026-12-18",
+    disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
+  },
+  {
+    no: "112",
+    name: "위즈웰 가정용 진공포장기 PRO + 롤팩 + 비닐팩 10p + 지퍼백 2p 세트 WH6030",
+    brand: "위즈웰",
+    summary: "롤 커터 내장 30cm 광폭, 고기·채소를 한 번에 진공 밀봉하는 진공포장기",
+    price: 108000,
+    wasPrice: 179000,
+    image: "assets/112.jpg",
+    link: "https://www.coupang.com/vp/products/8527242366",
+    linkType: "official",
+    channel: "쿠팡 (로켓배송)",
+    category: "주방 가전",
+    tags: ["진공포장기", "가정용 진공포장기", "진공실링기", "위즈웰", "WH6030", "롤커터", "롤 보관", "30cm", "광폭", "수비드", "식재료 보관"],
+    specs: [
+      { label: "구성", value: "본체 + 진공롤 1p + 진공팩 10p + 진공지퍼백 2p" },
+      { label: "특징", value: "진공롤 내부 보관 · 비닐 커터 내장 · 최대 30cm 폭 롤 · 건조/수분/밀봉/진공 4개 모드 · 65kPa" },
+      { label: "크기 / 무게", value: "400 × 150 × 116mm · 2.42kg · 화이트" },
+      { label: "정가 / 판매가", value: "179,000원 → 108,000원 (와우쿠폰 적용 시 95,530원, 46% 할인)" },
+      { label: "상품평", value: "47건" },
+      { label: "배송", value: "로켓배송 (무료배송)" },
+      { label: "쿠팡상품번호", value: "8527242366" }
+    ],
+    checkedAt: "2026-12-18",
+    disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
   }
 ];
