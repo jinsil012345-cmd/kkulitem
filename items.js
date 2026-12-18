@@ -86,5 +86,71 @@ window.ITEMS_DATA = [
     ],
     checkedAt: "2026-12-17",
     disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
+  },
+  {
+    no: "104",
+    name: "코멧 키친 접시 정리대 (2개)",
+    brand: "코멧",
+    summary: "싱크대 속 접시를 세워 두는 1개당 1,530원 철망 정리대",
+    price: 3060,
+    wasPrice: 12000,
+    image: "assets/104.jpg",
+    link: "https://www.coupang.com/vp/products/1689763922",
+    linkType: "official",
+    channel: "쿠팡 (로켓배송)",
+    category: "주방 정리",
+    tags: ["접시정리대", "식기정리", "싱크대정리", "주방수납", "선반", "코멧"],
+    specs: [
+      { label: "구성", value: "2개 세트 (1개당 1,530원)" },
+      { label: "사이즈", value: "230 × 185 × 95mm" },
+      { label: "정가 / 판매가", value: "12,000원 → 3,060원 (74% 할인)" },
+      { label: "배송", value: "로켓배송 (19,800원 이상 무료배송)" }
+    ],
+    checkedAt: "2026-12-18",
+    disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
+  },
+  {
+    no: "105",
+    name: "회전형 원형 트레이 23.5cm",
+    brand: "다이소",
+    summary: "돌리기만 하면 냉장고 안쪽 양념통까지 꺼내지는 2,000원 트레이",
+    price: 2000,
+    wasPrice: null,
+    image: "assets/105.jpg",
+    link: "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1063378",
+    linkType: "official",
+    channel: "다이소몰 (품번 1063378)",
+    category: "주방·냉장고 정리",
+    tags: ["회전트레이", "턴테이블", "양념통정리", "냉장고정리", "다이소", "수납"],
+    specs: [
+      { label: "사이즈", value: "지름 23.5cm · 높이 3.5cm" },
+      { label: "색상", value: "투명" },
+      { label: "가격", value: "2,000원" },
+      { label: "평점 / 리뷰", value: "4.8점 (2,217건)" }
+    ],
+    checkedAt: "2026-12-18",
+    disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
+  },
+  {
+    no: "106",
+    name: "스르륵 자동 계란보관함 (투명)",
+    brand: "바른리빙",
+    summary: "한 알 꺼내면 다음 계란이 스르륵 굴러 나오는 냉장고 계란 디스펜서",
+    price: 2850,
+    wasPrice: 14600,
+    image: "assets/106.jpg",
+    link: "https://www.coupang.com/vp/products/8176112350",
+    linkType: "official",
+    channel: "쿠팡 (로켓배송)",
+    category: "주방·냉장고 정리",
+    tags: ["계란보관함", "계란디스펜서", "스르륵", "냉장고정리", "자취", "주방수납"],
+    specs: [
+      { label: "구성", value: "투명 1개 (약 30 × 19.9 × 7cm)" },
+      { label: "정가 / 판매가", value: "14,600원 → 2,850원 (80% 할인)" },
+      { label: "배송", value: "로켓배송 (19,800원 이상 무료배송)" },
+      { label: "재고", value: "색상 옵션별 재고 차이 있음 (화이트 품절 확인)" }
+    ],
+    checkedAt: "2026-12-18",
+    disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
   }
 ];
