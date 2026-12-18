@@ -329,6 +329,7 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
   function isAff(it) { return it.linkType === 'affiliate'; }
   function shopName(it) { return String(it.channel || '판매처').split(' ')[0] || '판매처'; }
   function ctaLabel(it, big) {
+    if (it.linkType === 'direct') return big ? '판매처에서 확인하기' : '판매처에서 보기 →';
     if (!isAff(it)) return big ? '공식몰에서 확인하기' : '공식몰에서 보기 →';
     return big ? shopName(it) + '에서 확인하기' : shopName(it) + '에서 보기 →';
   }
@@ -426,7 +427,7 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
       '<p class="disc">' + esc(it.disclosure || DEF_DISC) + '</p>' +
       '<p class="checked">가격·정보 확인 ' + esc(it.checkedAt || '-') + ' · ' + (isAff(it)
         ? esc(shopName(it)) + ' 제휴 링크로 연결됩니다. 가격·옵션은 판매처 페이지에서 최종 확인해 주세요.'
-        : '지금 링크는 공식몰 바로가기이며, 제휴 링크가 연결되면 같은 번호로 자동 적용됩니다.') + '</p>';
+        : (it.linkType === 'direct' ? '지금 링크는 판매처 바로가기이며,' : '지금 링크는 공식몰 바로가기이며,') + ' 제휴 링크가 연결되면 같은 번호로 자동 적용됩니다.') + '</p>';
     sheet.hidden = false;
     document.body.style.overflow = 'hidden';
     sheet.querySelector('.panel').scrollTop = 0;
