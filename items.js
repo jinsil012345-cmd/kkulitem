@@ -298,5 +298,32 @@ window.ITEMS_DATA = [
     ],
     checkedAt: "2026-12-18",
     disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
+  },
+  {
+    no: "113",
+    name: "포미니 미피 자동 거품 디스펜서 AP-MIFFYHAND P (핑크, 400ml)",
+    brand: "포미니 (Anyport)",
+    summary: "창 안 미피 피규어에 무드등까지, 손만 대면 거품이 쏙",
+    price: 38900,
+    wasPrice: 43200,
+    image: "assets/113.jpg",
+    link: "https://www.coupang.com/vp/products/8116067837?itemId=23009603685",
+    linkType: "official",
+    channel: "쿠팡 (로켓배송)",
+    category: "욕실·핸드케어",
+    tags: ["자동 손세정기", "자동 거품 디스펜서", "거품 손세정기", "미피", "피규어", "무드등", "핸드워시", "거품 비누", "욕실 인테리어", "충전식", "포미니", "AP-MIFFYHAND"],
+    specs: [
+      { label: "구성", value: "디스펜서 본품 1개 (핑크 · AP-MIFFYHAND-P) · Type-C 충전식" },
+      { label: "특징", value: "0.25초 적외선 센서 자동 거품 분사 · 작동 시 본체 무드등 자동 점등 · 투명 창 안 미피 피규어" },
+      { label: "거품량 조절", value: "3단계 (0.6초 / 1.0초 / 1.5초)" },
+      { label: "용량 / 배터리", value: "400ml · 1200mAh · IPX4 생활 방수" },
+      { label: "크기", value: "125 × 96 × 201mm (거치식 · 무타공 벽걸이 겸용)" },
+      { label: "정가 / 판매가", value: "43,200원 → 38,900원 (10% 할인)" },
+      { label: "상품평", value: "리뷰 98건 (2026-12-17 가격 추적 기준)" },
+      { label: "배송", value: "로켓배송 (19,800원 이상 무료배송)" },
+      { label: "쿠팡상품번호", value: "8116067837" }
+    ],
+    checkedAt: "2026-12-18",
+    disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
   }
 ];
