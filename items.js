@@ -224,5 +224,29 @@ window.ITEMS_DATA = [
     ],
     checkedAt: "2026-12-18",
     disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
+  },
+  {
+    no: "110",
+    name: "레꼴뜨 무선 캡슐 커터 본느 초퍼 RCP-7",
+    brand: "레꼴뜨",
+    summary: "통마늘 넣고 두 번 누르면 껍질까지 쏙, 무선 만능 초퍼",
+    price: 91000,
+    wasPrice: 129000,
+    image: "assets/110.jpg",
+    link: "https://www.coupang.com/vp/products/8618408912?itemId=25002835737",
+    linkType: "official",
+    channel: "쿠팡 (로켓배송)",
+    category: "주방 가전",
+    tags: ["레꼴뜨", "무선 캡슐 커터", "캡슐 커터 본느", "RCP-7", "마늘 다지기", "전동 다지기", "초퍼", "다지기", "휘핑", "이유식"],
+    specs: [
+      { label: "구성", value: "본체 · 유리 용기 · 칼날 3종(4중 칼날·거품기·양면 강판) · USB 케이블 등 10종" },
+      { label: "특징", value: "충전식 무선 · 용기 누름식 작동 · 20,000RPM · 유리 용기" },
+      { label: "크기 / 무게", value: "약 128 × 230mm · 1.5kg" },
+      { label: "정가 / 판매가", value: "129,000원 → 91,000원 (29% 할인)" },
+      { label: "평점 / 상품평", value: "4.7점 · 상품평 1,026건" },
+      { label: "배송", value: "로켓배송 (무료배송)" }
+    ],
+    checkedAt: "2026-12-18",
+    disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
   }
 ];
