@@ -152,5 +152,29 @@ window.ITEMS_DATA = [
     ],
     checkedAt: "2026-12-18",
     disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
+  },
+  {
+    no: "107",
+    name: "파스키에 브리오슈 트레쎄 식빵 (냉동) 500g",
+    brand: "파스키에",
+    summary: "최화정이 '내 영혼을 바쳐' 맛있다던 그 브리오슈 식빵",
+    price: 8980,
+    wasPrice: null,
+    image: "assets/107.jpg",
+    link: "https://www.coupang.com/vp/products/1775111365",
+    linkType: "official",
+    channel: "쿠팡 (로켓배송)",
+    category: "브런치·식빵",
+    tags: ["파스키에", "브리오슈", "트레쎄", "브리오슈 트레쎄", "식빵", "냉동식빵", "프렌치토스트", "최화정", "최화정 빵", "브런치", "토스트"],
+    specs: [
+      { label: "제품", value: "파스키에 브리오슈 트레쎄 식빵 (냉동) · 500g · 11조각 내외" },
+      { label: "원산지·제조", value: "프랑스 BRIOCHE PASQUIER (Les Cerqueux) · 1936년 시작" },
+      { label: "특징", value: "머리 땋은 모양으로 구운 브리오슈에 은은한 오렌지꽃향" },
+      { label: "가격", value: "8,980원 (1팩) · 2팩 17,580원" },
+      { label: "평점 / 리뷰", value: "4.5점 · 리뷰 2.3만 건+" },
+      { label: "배송", value: "로켓배송 (로켓프레시)" }
+    ],
+    checkedAt: "2026-12-18",
+    disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
   }
 ];
