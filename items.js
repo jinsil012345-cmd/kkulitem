@@ -850,5 +850,33 @@ window.ITEMS_DATA = [
     ],
     checkedAt: "2026-12-19",
     disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
+  },
+  {
+    no: "134",
+    name: "포메모 M220 블루투스 라벨프린터 운송장 바코드 가격표 출력 업무용 Phomemo",
+    brand: "포메모(Phomemo)",
+    summary: "스마트폰 앱으로 이름표·가격표·큰 라벨까지 뽑는 잉크 없는 3인치 감열 라벨프린터",
+    price: 79500,
+    wasPrice: null,
+    image: "assets/134.jpg",
+    link: "https://www.coupang.com/vp/products/9235391517",
+    linkType: "direct",
+    channel: "쿠팡 (무료배송)",
+    category: "문구·라벨 프린터",
+    tags: ["포메모", "Phomemo", "M220", "라벨프린터", "라벨 프린터", "스티커 프린터", "감열 라벨프린터", "무잉크 프린터", "블루투스 라벨프린터", "3인치 라벨", "80mm 라벨", "바코드 라벨", "가격표 라벨", "네임스티커", "운송장 라벨", "라벨기", "포장 라벨", "카페 라벨"],
+    specs: [
+      { label: "모델 / 색상", value: "Phomemo M220 · 3인치 블루투스 감열 라벨프린터 · 화이트" },
+      { label: "인쇄 방식", value: "감열식(잉크·토너·리본 불필요) · 203dpi · 최대 인쇄 폭 72mm" },
+      { label: "라벨 규격", value: "라벨 폭 20~75mm(최대 80mm 롤) · 원형·사각·투명·컬러·바코드 라벨 지원" },
+      { label: "연결 / 전원", value: "블루투스(스마트폰·태블릿) · USB-C(PC) · 내장 배터리 · 5V/2A" },
+      { label: "앱", value: "Print Master(스마트폰) / Labelife(PC) · 템플릿·아이콘·바코드·QR·사진·OCR·일괄 인쇄" },
+      { label: "크기 / 무게", value: "125 × 119 × 62.8mm · 약 328g" },
+      { label: "가격", value: "79,500원 (2026-12-19 4UPrice 쿠팡 가격 추적 확인 · 무료배송)" },
+      { label: "가격 동향", value: "4UPrice 2026-12-19 현재가 79,500원 · 최근 30일 79,500원 유지(추적 이력 짧음) · 같은 M220 타 판매글 89,900~90,090원" },
+      { label: "배송", value: "무료배송 (4UPrice 표기) · 판매자배송" },
+      { label: "쿠팡상품번호", value: "9235391517 (itemId 27304439204 · vendorItemId 95900642939)" }
+    ],
+    checkedAt: "2026-12-19",
+    disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
   }
 ];
