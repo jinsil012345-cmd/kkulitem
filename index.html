@@ -291,7 +291,7 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
   <div class="container foot-note">
     <strong>대가성 고지</strong>
     <span>이 페이지는 제휴 활동의 일환으로 수수료를 제공받을 수 있습니다. 상품 가격·재고·배송 조건은 판매처 사정에 따라 달라질 수 있으며, 구매 전 판매처 페이지에서 최종 확인해 주세요.</span>
-    <span class="src">제품 사진·정보 출처: 각 브랜드 공식 온라인몰·쿠팡 (가격 확인 2026-12-18). 사진은 상품 소개 목적으로 사용했습니다.<br>꿀아이템 — 번호로 찾는 쇼핑 링크</span>
+    <span class="src">제품 사진·정보 출처: 각 브랜드 공식 온라인몰·쿠팡·네이버 스마트스토어 (가격 확인 2026-12-19). 사진은 상품 소개 목적으로 사용했습니다.<br>꿀아이템 — 번호로 찾는 쇼핑 링크</span>
   </div>
 </footer>
 
@@ -349,7 +349,7 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
         '<div class="price"><strong>' + won(it.price) + '<span>원</span></strong>' +
           (r ? '<s>' + won(it.wasPrice) + '원</s><em>' + r + '%</em>' : '') + '</div>' +
         '<div class="foot">' +
-          '<span class="ship">무료배송</span>' +
+          '<span class="ship">' + esc(it.shipping || '무료배송') + '</span>' +
           '<a class="open" href="' + esc(it.link) + '" target="_blank" rel="noopener sponsored">' + esc(ctaLabel(it, false)) + '</a>' +
         '</div>' +
         '<p class="disc">' + esc(it.disclosure || DEF_DISC) + '</p>' +
