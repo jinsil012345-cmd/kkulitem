@@ -64,6 +64,20 @@ input{font:inherit}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;letter-spacing:-.02em}
 .logo-badge{width:44px;height:44px;border-radius:50%;display:block;flex:0 0 auto;background:#141416;object-fit:cover;box-shadow:0 0 0 1.5px rgba(255,178,30,.55)}
 .topbar .meta{font-size:12px;color:#C9B59A;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:10px;min-width:0}
+.tool-link{
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:4px 13px;border-radius:999px;
+  background:rgba(255,178,30,.14);border:1px solid rgba(255,178,30,.5);color:#FFE3AA;
+  font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  transition:background .12s,border-color .12s,transform .12s,color .12s;
+}
+.tool-link:hover{background:rgba(255,178,30,.26);border-color:var(--honey);color:#FFF1D6}
+.tool-link:active{transform:scale(.97)}
+.tool-link .sp{font-size:13px;line-height:1}
+.tool-link .arr{font-size:12px;color:var(--honey);font-weight:800}
+.tool-link .short{display:none}
+@media (max-width:600px){.topbar .meta{display:none}}
+@media (max-width:380px){.tool-link .long{display:none}.tool-link .short{display:inline}}
 
 /* ---------- hero ---------- */
 .hero{
@@ -120,6 +134,19 @@ input{font:inherit}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
 .sec-head h2{font-size:clamp(18px,4.6vw,22px);font-weight:900;letter-spacing:-.03em}
 .sec-head .count{font-size:12.5px;color:var(--muted);font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-3px 0 16px}
+.rchip{
+  display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:999px;
+  background:#fff;border:1px solid #F0DDBE;color:#6B5539;font-size:13px;font-weight:800;
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2;
+  transition:background .12s,border-color .12s,color .12s,transform .12s;
+}
+.rchip:hover{background:#FFF3DF;border-color:#EBCF9F}
+.rchip:active{transform:scale(.97)}
+.rchip[aria-pressed="true"]{
+  background:linear-gradient(150deg,#FFDB7A,#FFA400);border-color:transparent;color:#241604;
+  box-shadow:0 10px 22px -14px rgba(120,70,0,.8), inset 0 0 0 1px rgba(255,255,255,.35);
+}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
 @media (max-width:359px){.grid{grid-template-columns:1fr}}
 
@@ -241,7 +268,10 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
 <header class="topbar">
   <div class="container">
     <a class="logo" href="./"><img class="logo-badge" src="./assets/logo-kkulitem.png" alt="꿀아이템" width="44" height="44"></a>
-    <span class="meta">2026.12.20 업데이트</span>
+    <div class="top-actions">
+      <a class="tool-link" href="https://jinsil012345-cmd.github.io/kkultool/" target="_blank" rel="noopener" aria-label="꿀툴저장소 — AI 툴 무료혜택 바로가기 (새 창)"><span class="sp" aria-hidden="true">✨</span><span class="long">AI 툴 무료혜택 · 꿀툴저장소</span><span class="short">꿀툴저장소</span><span class="arr" aria-hidden="true">↗</span></a>
+      <span class="meta">2026.12.21 업데이트</span>
+    </div>
   </div>
 </header>
 
@@ -269,6 +299,7 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
       <h2 id="catalogTitle">등록된 아이템</h2>
       <span class="count" id="count" aria-live="polite"></span>
     </div>
+    <div class="filters" id="rangeChips" role="group" aria-label="번호 구간 필터"></div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty" hidden>
       <h3>이 번호는 아직 준비 중이에요</h3>
@@ -309,7 +340,10 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
 <script src="./items.js"></script>
 <script>
 (function () {
-  var DATA = (window.ITEMS_DATA || []).slice().sort(function (a, b) { return a.no.localeCompare(b.no); });
+  function numNo(it) { var n = parseInt(String(it.no).replace(/[^0-9]/g, ''), 10); return isNaN(n) ? 0 : n; }
+  var DATA = (window.ITEMS_DATA || []).slice().sort(function (a, b) { return numNo(b) - numNo(a) || String(b.no).localeCompare(String(a.no)); });
+  var byNo = {}, orderIndex = {};
+  DATA.forEach(function (it, i) { byNo[it.no] = it; orderIndex[it.no] = i; });
   var grid = document.getElementById('grid');
   var empty = document.getElementById('empty');
   var chips = document.getElementById('chips');
@@ -322,6 +356,54 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
   var toast = document.getElementById('toast');
   var DEF_DISC = '제휴 활동의 일환으로 수수료를 제공받을 수 있습니다.';
   var lastFocus = null;
+  var rangeChips = document.getElementById('rangeChips');
+  var activeRange = null;
+  // 20개 단위 번호 구간을 데이터에서 동적 생성 (새 번호가 붙으면 180~199 등 자동 추가)
+  var RANGES = (function () {
+    var map = {};
+    DATA.forEach(function (it) {
+      var n = numNo(it);
+      if (!n) return;
+      var key = Math.floor(n / 20) * 20;
+      if (!map[key]) map[key] = { key: key, low: n, high: n };
+      if (n < map[key].low) map[key].low = n;
+      if (n > map[key].high) map[key].high = n;
+    });
+    return Object.keys(map).map(function (k) {
+      var b = map[k];
+      return { key: b.key, low: Math.max(b.key, b.low), high: b.key + 19 };
+    }).sort(function (a, b) { return b.key - a.key; });
+  })();
+
+  function rangeLabel(r) { return r.low + '~' + r.high; }
+
+  function renderRangeChips() {
+    rangeChips.innerHTML =
+      '<button type="button" class="rchip" data-range="all" aria-pressed="' + (!activeRange) + '">전체</button>' +
+      RANGES.map(function (r) {
+        return '<button type="button" class="rchip" data-range="' + r.key + '" aria-pressed="' + (!!activeRange && activeRange.key === r.key) + '">' + esc(rangeLabel(r)) + '</button>';
+      }).join('');
+  }
+
+  function inRange(it) {
+    if (!activeRange) return true;
+    var n = numNo(it);
+    return n > 0 && Math.floor(n / 20) * 20 === activeRange.key;
+  }
+
+  // 검색 시 번호 일치 항목 우선 (0: 정확 일치, 1: 번호 앞자리 일치, 2: 숫자 토큰 불일치, 0: 숫자 없는 검색어)
+  function numberRank(it, q) {
+    if (!q) return 0;
+    var n = norm(it.no), tokens = q.split(' '), hasNum = false, rank = 2;
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i];
+      if (!/^[0-9]+$/.test(t)) continue;
+      hasNum = true;
+      if (t === n) return 0;
+      if (n.indexOf(t) === 0) rank = 1;
+    }
+    return hasNum ? rank : 0;
+  }
 
   function won(n) { return Number(n).toLocaleString('ko-KR'); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
@@ -364,6 +446,7 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
     }).join('');
     chips.innerHTML = chipHTML;
     emptyChips.innerHTML = chipHTML;
+    renderRangeChips();
   }
 
   function norm(s) {
@@ -382,16 +465,23 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
 
   function apply(q, opts) {
     q = norm(q);
-    var shown = 0, first = null;
+    var matched = [];
     Array.prototype.forEach.call(grid.children, function (el) {
-      var it = DATA.filter(function (d) { return d.no === el.dataset.no; })[0];
-      var ok = it && match(it, q);
+      var it = byNo[el.dataset.no];
+      var ok = !!it && inRange(it) && match(it, q);
       el.hidden = !ok;
       el.classList.remove('hit');
-      if (ok) { shown++; if (!first) first = el; }
+      if (ok) matched.push({ el: el, rank: numberRank(it, q), idx: orderIndex[it.no] });
     });
+    // 검색 시 번호 일치 우선, 같은 순위는 최신 번호순(DATA 순서)
+    matched.sort(function (a, b) { return a.rank - b.rank || a.idx - b.idx; });
+    matched.forEach(function (m) { grid.appendChild(m.el); });
+    var shown = matched.length;
+    var first = shown ? matched[0].el : null;
     empty.hidden = shown !== 0;
-    countEl.textContent = q ? '검색 결과 ' + shown + '개' : '전체 ' + DATA.length + '종';
+    countEl.textContent = q
+      ? '검색 결과 ' + shown + '개' + (activeRange ? ' · ' + rangeLabel(activeRange) : '')
+      : (activeRange ? rangeLabel(activeRange) + ' · ' + shown + '종' : '전체 ' + DATA.length + '종');
     hintEl.textContent = q
       ? (shown ? '아래 카드를 눌러 상세 정보를 확인하세요' : '일치하는 번호가 없어요. 다른 번호로 찾아보세요')
       : '영상 속 숫자 3자리를 그대로 입력해 보세요';
@@ -450,13 +540,17 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
   // events
   document.getElementById('searchForm').addEventListener('submit', function (e) {
     e.preventDefault();
+    if (activeRange) { activeRange = null; renderRangeChips(); }
     var first = apply(input.value, { highlight: true });
     if (first) {
       var el = first;
       setTimeout(function () { openDetail(el.dataset.no); }, 220);
     }
   });
-  input.addEventListener('input', function () { apply(input.value); });
+  input.addEventListener('input', function () {
+    if (activeRange) { activeRange = null; renderRangeChips(); }
+    apply(input.value);
+  });
 
   grid.addEventListener('click', function (e) {
     if (e.target.closest('a')) return;
@@ -470,8 +564,18 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
   });
 
   document.addEventListener('click', function (e) {
+    var rangeBtn = e.target.closest('[data-range]');
+    if (rangeBtn) {
+      var rv = rangeBtn.dataset.range;
+      activeRange = rv === 'all' ? null : (RANGES.filter(function (r) { return String(r.key) === rv; })[0] || null);
+      input.value = '';
+      renderRangeChips();
+      apply('');
+      return;
+    }
     var jump = e.target.closest('[data-jump]');
     if (jump) {
+      if (activeRange) { activeRange = null; renderRangeChips(); }
       input.value = jump.dataset.jump;
       var first = apply(input.value, { highlight: true });
       if (first) setTimeout(function () { openDetail(first.dataset.no); }, 240);
