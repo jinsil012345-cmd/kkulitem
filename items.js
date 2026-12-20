@@ -1359,8 +1359,8 @@ window.ITEMS_DATA = [
     price: 218700,
     wasPrice: null,
     image: "assets/153.jpg",
-    link: "https://www.coupang.com/vp/products/9793783771",
-    linkType: "direct",
+    link: "https://link.coupang.com/a/jDL6dQfPrM",
+    linkType: "affiliate",
     channel: "쿠팡 (판매자배송)",
     shipping: "판매자배송",
     category: "캠핑·난로",
@@ -1378,9 +1378,10 @@ window.ITEMS_DATA = [
       { label: "배송", value: "판매자배송 (2026-12-19 폴센트 표기)" },
       { label: "상품평", value: "평점 3.5 · 리뷰 2건 (2026-12-19 폴센트 표기)" },
       { label: "쿠팡상품번호", value: "9793783771 (itemId 29323522514 · vendorItemId 96235363734)" },
+      { label: "판매처 · 링크", value: "쿠팡 상품번호 9793783771 (itemId 29323522514 · vendorItemId 96235363734) · linkType affiliate (쿠팡 파트너스 링크 https://link.coupang.com/a/jDL6dQfPrM — 리다이렉트 location에서 ctag 9793783771 · lptag AF4155564 확인 · 2026-12-21)" },
       { label: "매칭 참고", value: "영상 속 제품은 금색 'LANXING' 배지 · 산 실루엣 금색 테두리 유리창 · 접이식 손잡이 · 상단 거치대의 블랙 미니 벽난로 — 쿠팡 판매 상품의 대표 이미지와 동일 디자인으로 확인" }
     ],
-    checkedAt: "2026-12-19",
+    checkedAt: "2026-12-21",
     disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
   },
   {
