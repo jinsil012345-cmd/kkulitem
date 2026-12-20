@@ -371,7 +371,7 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
     });
     return Object.keys(map).map(function (k) {
       var b = map[k];
-      return { key: b.key, low: Math.max(b.key, b.low), high: b.key + 19 };
+      return { key: b.key, low: b.key === 100 ? 101 : (b.key === 0 ? b.low : b.key), high: b.key + 19 };
     }).sort(function (a, b) { return b.key - a.key; });
   })();
 
