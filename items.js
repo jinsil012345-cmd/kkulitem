@@ -1486,8 +1486,8 @@ window.ITEMS_DATA = [
     price: 47300,
     wasPrice: null,
     image: "assets/158.jpg",
-    link: "https://www.coupang.com/vp/products/9721019702",
-    linkType: "direct",
+    link: "https://link.coupang.com/a/jDOG1HX9rg",
+    linkType: "affiliate",
     channel: "쿠팡 (로켓배송)",
     shipping: "로켓배송",
     category: "욕실·주방 청소솔",
@@ -1503,9 +1503,10 @@ window.ITEMS_DATA = [
       { label: "배송", value: "로켓배송 (2026-12-20 4UPrice 표기)" },
       { label: "상품평", value: "평점·리뷰 수 미확인 (쿠팡 상세페이지 자동화 차단 403 · 4UPrice 가격 페이지만 확인)" },
       { label: "쿠팡상품번호", value: "9721019702" },
+      { label: "판매처 · 링크", value: "쿠팡 상품번호 9721019702 · linkType affiliate (쿠팡 파트너스 링크 https://link.coupang.com/a/jDOG1HX9rg — 리다이렉트 location에서 ctag 9721019702 · lptag AF4155564 확인 · 2026-12-21)" },
       { label: "매칭 참고", value: "영상 속 제품은 미국 브랜드 Dovety의 화이트 무선 전동 회전 청소솔(검정 원형 헤드 + 상단 LED 링 표시창 + 연장봉, 8종 브러시 · 국내 미판매) — 국내에서 화이트 본체·검정 원형 브러시 헤드·검정 타원 버튼 패널·3단 연장봉(124cm)·6종 브러시 구성이 가장 비슷한 실판매 상품으로 연결. 영상 제품의 LED 링 표시창·브랜드 각인(Dovety)은 이 상품과 다름" }
     ],
-    checkedAt: "2026-12-20",
+    checkedAt: "2026-12-21",
     disclosure: "제휴 활동의 일환으로 수수료를 제공받을 수 있습니다."
   },
   {
