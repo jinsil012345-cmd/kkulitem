@@ -176,23 +176,37 @@ input{font:inherit}
 }
 .body{padding:15px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .brand{font-size:11.5px;font-weight:800;color:var(--honey-deep);letter-spacing:.01em}
+.card .brand{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .name{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.32;word-break:keep-all}
 .summary{font-size:13px;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+.tip{display:flex;align-items:flex-start;gap:6px;margin-top:4px;padding:7px 9px;border-radius:10px;background:#FFF6E2;border:1px solid #FFE1A3;font-size:12.5px;line-height:1.45;color:#5A4412;font-weight:600;word-break:keep-all}
+.tip-k{flex:none;display:inline-block;background:var(--honey);color:#241604;font-weight:900;font-size:10.5px;line-height:1.3;padding:3px 6px;border-radius:6px;letter-spacing:-.01em;margin-top:1px}
+.tip-t{min-width:0}
 .price{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:2px}
 .price strong{font-size:22px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .price strong span{font-size:13px;font-weight:800;margin-left:1px}
 .price s{font-size:12px;color:#A89883}
 .price em{font-style:normal;font-size:12px;font-weight:900;color:var(--coral)}
-.foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;min-width:0}
+.foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:auto;min-width:0}
 .ship{font-size:11.5px;font-weight:800;color:var(--mint);background:#EAFAF3;padding:4px 9px;border-radius:8px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35;min-width:0;max-width:100%}
 .open{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;background:var(--ink);color:#FFE9BE;
-  font-size:13px;font-weight:800;padding:10px 14px;border-radius:12px;white-space:nowrap;
-  flex:0 0 auto;margin-left:auto;max-width:100%;
-  transition:background .12s,transform .12s;
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;
+  background:linear-gradient(150deg,#FFD464,#FFA400);color:#241604;
+  font-size:15px;font-weight:900;letter-spacing:-.01em;padding:12px 16px;border-radius:14px;white-space:nowrap;
+  margin-top:9px;box-sizing:border-box;
+  box-shadow:0 12px 24px -14px rgba(200,110,0,.85), inset 0 0 0 1px rgba(255,255,255,.35);
+  transition:filter .12s,transform .12s;
 }
-.open:hover{background:#33230F}
-.open:active{transform:scale(.97)}
+.open:hover{filter:brightness(1.05)}
+.open:active{transform:scale(.98)}
+.open .arr{font-size:15px;font-weight:900;line-height:1}
+.plat{
+  position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:4px;
+  background:linear-gradient(135deg,#FF4B2B,#FF8A00);color:#fff;
+  padding:6px 11px;border-radius:12px;font-size:12.5px;font-weight:900;line-height:1;letter-spacing:-.01em;
+  box-shadow:0 10px 22px -12px rgba(180,40,0,.95), inset 0 0 0 1px rgba(255,255,255,.32);
+}
+.plat b{font-size:14px}
 .disc{font-size:10.5px;color:#A89883;line-height:1.45;margin-top:9px;border-top:1px dashed #EFE2CF;padding-top:8px}
 
 .empty{
@@ -219,6 +233,9 @@ input{font:inherit}
 footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
 .foot-note{display:flex;flex-direction:column;gap:7px;border-top:1px solid #EDDFC9;padding-top:16px}
 .foot-note strong{color:var(--ink-2);font-weight:800;font-size:12.5px}
+.foot-note .aff-list{list-style:none;display:flex;flex-direction:column;gap:3px;font-size:11px;color:#A89883;line-height:1.6}
+.foot-note .aff-list li{word-break:keep-all}
+.foot-note .aff-list b{color:var(--ink-2);font-weight:800}
 .foot-note .src{font-size:11px;color:#A89883;line-height:1.6}
 
 /* ---------- sheet (detail) ---------- */
@@ -241,9 +258,12 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
 .detail .hero-img{position:relative;border-radius:18px;overflow:hidden;background:#F3EADB;aspect-ratio:1/1;margin-top:2px}
 .detail .hero-img img{width:100%;height:100%;object-fit:cover}
 .detail .badge{top:14px;left:14px}
+.detail .plat{left:14px;bottom:14px}
 .detail h3{font-size:22px;font-weight:900;letter-spacing:-.03em;margin-top:14px;line-height:1.3;word-break:keep-all}
 .detail .brand{margin-top:8px}
 .detail .summary{font-size:14px;margin-top:6px}
+.detail .tip{margin-top:10px;font-size:13px;padding:9px 11px}
+.specs .v.linkv{word-break:break-all;font-size:12px}
 .detail .price{margin-top:12px}
 .detail .price strong{font-size:28px}
 .specs{margin-top:16px;background:#fff;border:1px solid #F3E7D6;border-radius:16px;overflow:hidden}
@@ -271,7 +291,7 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
     <a class="logo" href="./"><img class="logo-badge" src="./assets/logo-kkulitem.png" alt="꿀아이템" width="44" height="44"></a>
     <div class="top-actions">
       <a class="tool-link" href="https://jinsil012345-cmd.github.io/kkultool/" target="_blank" rel="noopener" aria-label="꿀툴저장소 — AI 툴 무료혜택 바로가기 (새 창)"><span class="sp" aria-hidden="true">✨</span><span class="long">AI 툴 무료혜택 · 꿀툴저장소</span><span class="short">꿀툴저장소</span><span class="arr" aria-hidden="true">↗</span></a>
-      <span class="meta">2026.12.21 업데이트</span>
+      <span class="meta">2026.12.27 업데이트</span>
     </div>
   </div>
 </header>
@@ -323,6 +343,11 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
   <div class="container foot-note">
     <strong>대가성 고지</strong>
     <span>이 페이지는 제휴 활동의 일환으로 수수료를 제공받을 수 있습니다. 상품 가격·재고·배송 조건은 판매처 사정에 따라 달라질 수 있으며, 구매 전 판매처 페이지에서 최종 확인해 주세요.</span>
+    <ul class="aff-list" aria-label="판매처별 제휴 고지">
+      <li><b>쿠팡</b> 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</li>
+      <li><b>네이버</b> 네이버 쇼핑 커넥트 활동의 일환으로, 일정액의 수수료를 제공받을 수 있습니다.</li>
+      <li><b>알리익스프레스</b> 알리익스프레스 제휴 링크가 포함된 상품은 알리익스프레스 어필리에이트 활동의 일환으로, 일정액의 수수료를 제공받을 수 있습니다.</li>
+    </ul>
     <span class="src">제품 사진·정보 출처: 각 브랜드 공식 온라인몰·쿠팡·네이버 스마트스토어 (가격 확인 2026-12-19). 사진은 상품 소개 목적으로 사용했습니다.<br>꿀아이템 — 번호로 찾는 쇼핑 링크</span>
   </div>
 </footer>
@@ -410,32 +435,82 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
   function rate(it) { return (it.wasPrice && it.wasPrice > it.price) ? Math.round((it.wasPrice - it.price) / it.wasPrice * 100) : 0; }
   function isAff(it) { return it.linkType === 'affiliate'; }
-  function shopName(it) { return String(it.channel || '판매처').split(' ')[0] || '판매처'; }
+  var ALI_DISC = '알리익스프레스 어필리에이트 활동의 일환으로, 일정액의 수수료를 제공받을 수 있습니다.';
+  // platform / source가 aliexpress이거나 링크·판매처가 알리익스프레스면 'aliexpress'
+  function platformOf(it) {
+    var p = String((it && (it.platform || it.source)) || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (p && (p === 'ali' || p.indexOf('aliexpress') === 0)) return 'aliexpress';
+    var link = String((it && it.link) || '').toLowerCase();
+    if (/(^|[.\/])aliexpress\.(com|us|ru)([\/:?#]|$)/.test(link)) return 'aliexpress';
+    var ch = String((it && it.channel) || '').toLowerCase();
+    if (ch.indexOf('알리') !== -1 || ch.indexOf('aliexpress') !== -1) return 'aliexpress';
+    return p;
+  }
+  function isAli(it) { return platformOf(it) === 'aliexpress'; }
+  function shopName(it) { if (isAli(it)) return '알리'; return String(it.channel || '판매처').split(' ')[0] || '판매처'; }
   function ctaLabel(it, big) {
-    if (it.linkType === 'direct') return big ? '판매처에서 확인하기' : '판매처에서 보기 →';
-    if (!isAff(it)) return big ? '공식몰에서 확인하기' : '공식몰에서 보기 →';
-    return big ? shopName(it) + '에서 확인하기' : shopName(it) + '에서 보기 →';
+    if (it.linkType === 'direct') return big ? '판매처에서 확인하기' : '판매처에서 보러 가기';
+    if (!isAff(it)) return big ? '공식몰에서 확인하기' : '공식몰에서 보러 가기';
+    return big ? shopName(it) + '에서 확인하기' : shopName(it) + '에서 보러 가기';
+  }
+  function disclosureText(it) {
+    if (isAli(it) && isAff(it) && (!it.disclosure || it.disclosure === DEF_DISC)) return ALI_DISC;
+    return it.disclosure || DEF_DISC;
+  }
+  // 구매 팁 1줄: tip 필드 우선 → 데이터에 있는 확인 항목·배송/판매처 사실 → 카테고리별 체크 팁
+  function tipOf(it) {
+    var t = (it.tip != null ? String(it.tip) : '').replace(/\s+/g, ' ').trim();
+    if (t) return t;
+    var specs = it.specs || [];
+    for (var i = 0; i < specs.length; i++) {
+      var lb = String((specs[i] && specs[i].label) || '').replace(/\s+/g, ' ').trim();
+      if (/^꼭\s*확인/.test(lb)) return lb;
+    }
+    var sh = String(it.shipping || ''), ch = String(it.channel || '');
+    if (/해외|직구|구매대행|직배송|관부가세/.test(ch + ' ' + sh)) return '해외직구·구매대행 상품 — 배송 기간·관부가세 확인';
+    if (/^배송비/.test(sh)) return '배송비가 붙는 상품 — 결제 전 배송비 확인';
+    if (/도착 예정/.test(sh)) return '도착 예정일이 있는 상품 — 일정 꼭 확인';
+    var hay = [it.name, it.category, (it.tags || []).join(' '), ch].join(' ');
+    if (/식빵|냉동|식품|브런치/.test(hay)) return '냉동식품 — 해동·보관 방법 확인';
+    if (/반려|강아지|고양이|펫|숨숨집/.test(hay)) return '반려동물 상품 — 체중·크기와 호환 여부 확인';
+    if (/온열|전기요|찜질|난로|온풍기|방한|손난로|가습/.test(hay)) return '계절가전 — KC 인증·소비전력 확인';
+    if (/욕실|세탁|청소|브러시|미용|식기세척/.test(hay)) return '생활가전 — 전원·물통 사용 방식 확인';
+    if (/주방|양념|쌀통|커피|식기|도마|그라인더|슬라이서|압력솥|냄비|컵/.test(hay)) return '주방 상품 — 크기·재질·전기 사양 확인';
+    if (/인테리어|무드등|가구|협탁|블라인드|파티션|액자|시계|조명/.test(hay)) return '인테리어 상품 — 설치 공간·사이즈 확인';
+    if (/자기부상|받침대|전시대|피규어/.test(hay)) return '올릴 기기의 무게·사이즈 확인';
+    if (/현관|수납|정리대|선반/.test(hay)) return '수납 상품 — 설치 방식·사이즈 확인';
+    if (/충전|무선|디지털|PC|마이크|카메라|로봇|전자노트|프린터/.test(hay)) return '전자기기 — 내 기기와 호환·전압 확인';
+    return '가격·배송은 판매처에서 최종 확인';
+  }
+  function tipHTML(it) {
+    return '<p class="tip"><span class="tip-k">꿀팁</span><span class="tip-t">' + esc(tipOf(it)) + '</span></p>';
+  }
+  function platHTML(it) {
+    return isAli(it) ? '<span class="plat" aria-label="알리익스프레스 제휴 상품"><b>알리</b></span>' : '';
   }
 
   function cardHTML(it) {
     var r = rate(it);
-    return '<article class="card" id="card-' + esc(it.no) + '" data-no="' + esc(it.no) + '" tabindex="0" role="button" aria-label="' + esc(it.no + '번 ' + it.name + ' 상세 보기') + '">' +
+    var product = isAli(it);
+    return '<article class="card" id="card-' + esc(it.no) + '" data-no="' + esc(it.no) + '" data-platform="' + esc(platformOf(it)) + '" tabindex="0" role="button" aria-label="' + esc(it.no + '번 ' + it.name + ' 상세 보기') + '">' +
       '<div class="thumb">' +
         '<img src="' + esc(it.image) + '" alt="' + esc(it.name + ' 제품 사진') + '" loading="lazy" width="750" height="750">' +
         '<span class="badge"><i>NO.</i><b>' + esc(it.no) + '</b></span>' +
         (it.category ? '<span class="cat">' + esc(it.category) + '</span>' : '') +
+        platHTML(it) +
       '</div>' +
       '<div class="body">' +
-        '<p class="brand">' + esc(it.brand) + '</p>' +
+        '<p class="brand" title="' + esc(it.brand) + '">' + esc(it.brand) + '</p>' +
         '<h3 class="name">' + esc(it.name) + '</h3>' +
         '<p class="summary">' + esc(it.summary) + '</p>' +
+        tipHTML(it) +
         '<div class="price"><strong>' + won(it.price) + '<span>원</span></strong>' +
           (r ? '<s>' + won(it.wasPrice) + '원</s><em>' + r + '%</em>' : '') + '</div>' +
         '<div class="foot">' +
-          '<span class="ship">' + esc(it.shipping || '무료배송') + '</span>' +
-          '<a class="open" href="' + esc(it.link) + '" target="_blank" rel="noopener sponsored">' + esc(ctaLabel(it, false)) + '</a>' +
+          '<span class="ship">' + esc(it.shipping || (product ? '배송비는 판매처 확인' : '무료배송')) + '</span>' +
         '</div>' +
-        '<p class="disc">' + esc(it.disclosure || DEF_DISC) + '</p>' +
+        '<a class="open" href="' + esc(it.link) + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(ctaLabel(it, false)) + ' (새 창)">' + esc(ctaLabel(it, false)) + '<span class="arr" aria-hidden="true">→</span></a>' +
+        '<p class="disc">' + esc(disclosureText(it)) + '</p>' +
       '</div>' +
     '</article>';
   }
@@ -497,25 +572,28 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
     var it = DATA.filter(function (d) { return d.no === no; })[0];
     if (!it) return;
     var r = rate(it);
+    var product = isAli(it);
     lastFocus = document.activeElement;
     detail.innerHTML =
       '<div class="hero-img"><img src="' + esc(it.image) + '" alt="' + esc(it.name + ' 제품 사진') + '">' +
-        '<span class="badge"><i>NO.</i><b>' + esc(it.no) + '</b></span></div>' +
+        '<span class="badge"><i>NO.</i><b>' + esc(it.no) + '</b></span>' + platHTML(it) + '</div>' +
       '<p class="brand">' + esc(it.brand) + '</p>' +
       '<h3 id="dName">' + esc(it.name) + '</h3>' +
       '<p class="summary">' + esc(it.summary) + '</p>' +
+      tipHTML(it) +
       '<div class="price"><strong>' + won(it.price) + '<span>원</span></strong>' +
         (r ? '<s>' + won(it.wasPrice) + '원</s><em>' + r + '% 할인</em>' : '') + '</div>' +
       '<div class="specs">' + (it.specs || []).map(function (s) {
         return '<div class="row"><span class="k">' + esc(s.label) + '</span><span class="v">' + esc(s.value) + '</span></div>';
       }).join('') +
         '<div class="row"><span class="k">판매처</span><span class="v">' + esc(it.channel || it.brand) + '</span></div>' +
+        (product ? '<div class="row"><span class="k">제휴 링크</span><span class="v linkv">' + esc(it.link) + '</span></div>' : '') +
       '</div>' +
       '<div class="cta">' +
         '<a class="buy" href="' + esc(it.link) + '" target="_blank" rel="noopener sponsored">' + esc(ctaLabel(it, true)) + '</a>' +
         '<button class="copy" type="button" data-copy="' + esc(it.no) + '">번호 복사</button>' +
       '</div>' +
-      '<p class="disc">' + esc(it.disclosure || DEF_DISC) + '</p>' +
+      '<p class="disc">' + esc(disclosureText(it)) + '</p>' +
       '<p class="checked">가격·정보 확인 ' + esc(it.checkedAt || '-') + ' · ' + (isAff(it)
         ? esc(shopName(it)) + ' 제휴 링크로 연결됩니다. 가격·옵션은 판매처 페이지에서 최종 확인해 주세요.'
         : (it.linkType === 'direct' ? '지금 링크는 판매처 바로가기이며,' : '지금 링크는 공식몰 바로가기이며,') + ' 제휴 링크가 연결되면 같은 번호로 자동 적용됩니다.') + '</p>';
