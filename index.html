@@ -254,28 +254,26 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
 }
 .panel .grab{width:44px;height:4px;border-radius:999px;background:#E4D3BB;margin:8px auto 10px}
 .panel-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:999px;background:rgba(26,18,7,.7);color:#fff;font-size:17px;display:grid;place-items:center;z-index:2}
-.detail{padding:0 18px 22px}
-.detail .hero-img{position:relative;border-radius:18px;overflow:hidden;background:#F3EADB;aspect-ratio:1/1;margin-top:2px}
-.detail .hero-img img{width:100%;height:100%;object-fit:cover}
-.detail .badge{top:14px;left:14px}
-.detail .plat{left:14px;bottom:14px}
-.detail h3{font-size:22px;font-weight:900;letter-spacing:-.03em;margin-top:14px;line-height:1.3;word-break:keep-all}
-.detail .brand{margin-top:8px}
-.detail .summary{font-size:14px;margin-top:6px}
-.detail .tip{margin-top:10px;font-size:13px;padding:9px 11px}
-.specs .v.linkv{word-break:break-all;font-size:12px}
-.detail .price{margin-top:12px}
-.detail .price strong{font-size:28px}
-.specs{margin-top:16px;background:#fff;border:1px solid #F3E7D6;border-radius:16px;overflow:hidden}
-.specs .row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:11px 14px;border-bottom:1px solid #F6EBDC;font-size:13px}
-.specs .row:last-child{border-bottom:0}
-.specs .k{color:var(--muted);font-weight:700;font-size:12px}
-.specs .v{color:var(--ink);font-weight:600;word-break:keep-all}
-.cta{display:flex;gap:9px;margin-top:16px}
-.cta .buy{flex:1;display:flex;align-items:center;justify-content:center;height:52px;border-radius:15px;background:linear-gradient(150deg,#FFD464,#FFA400);color:#241604;font-weight:900;font-size:15.5px;box-shadow:0 14px 26px -16px rgba(200,110,0,.9)}
-.cta .copy{flex:none;width:112px;height:52px;border-radius:15px;background:#fff;border:1px solid #EADBC5;color:var(--ink);font-weight:800;font-size:13.5px}
-.detail .disc{margin-top:14px}
-.detail .checked{font-size:11px;color:#A89883;margin-top:6px}
+.detail{padding:0 14px 16px}
+.detail .hero-img{position:relative;border-radius:16px;overflow:hidden;background:#F3EADB;height:clamp(150px,46vw,210px);margin-top:2px}
+.detail .hero-img img{width:100%;height:100%;object-fit:contain;padding:4px}
+.detail .badge{top:10px;left:10px}
+.detail .badge b{font-size:22px}
+.detail .plat{left:10px;bottom:10px}
+.detail h3{font-size:18px;font-weight:900;letter-spacing:-.03em;margin-top:5px;line-height:1.3;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.detail .brand{margin-top:4px}
+.detail .summary{font-size:13px;margin-top:4px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.detail .tip{margin-top:6px;font-size:12.5px;padding:7px 9px}
+.detail .ship-row{margin-top:6px}
+.detail .ship-row .ship{display:inline-block}
+.detail .price{margin-top:5px}
+.detail .price strong{font-size:25px}
+.cta{display:flex;gap:8px;margin-top:9px}
+.cta .buy{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:54px;border-radius:15px;background:linear-gradient(150deg,#FFD464,#FFA400);color:#241604;font-weight:900;font-size:17px;letter-spacing:-.01em;box-shadow:0 14px 26px -16px rgba(200,110,0,.9)}
+.cta .buy .arr{font-size:17px;font-weight:900;line-height:1}
+.cta .copy{flex:none;width:92px;height:54px;border-radius:15px;background:#fff;border:1px solid #EADBC5;color:var(--ink);font-weight:800;font-size:13px}
+.detail .disc{margin-top:9px;font-size:10px}
+.detail .checked{font-size:10.5px;color:#A89883;margin-top:4px}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
@@ -291,7 +289,7 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
     <a class="logo" href="./"><img class="logo-badge" src="./assets/logo-kkulitem.png" alt="꿀아이템" width="44" height="44"></a>
     <div class="top-actions">
       <a class="tool-link" href="https://jinsil012345-cmd.github.io/kkultool/" target="_blank" rel="noopener" aria-label="꿀툴저장소 — AI 툴 무료혜택 바로가기 (새 창)"><span class="sp" aria-hidden="true">✨</span><span class="long">AI 툴 무료혜택 · 꿀툴저장소</span><span class="short">꿀툴저장소</span><span class="arr" aria-hidden="true">↗</span></a>
-      <span class="meta">2026.12.27 업데이트</span>
+      <span class="meta">2026.12.28 업데이트</span>
     </div>
   </div>
 </header>
@@ -579,24 +577,19 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
         '<span class="badge"><i>NO.</i><b>' + esc(it.no) + '</b></span>' + platHTML(it) + '</div>' +
       '<p class="brand">' + esc(it.brand) + '</p>' +
       '<h3 id="dName">' + esc(it.name) + '</h3>' +
-      '<p class="summary">' + esc(it.summary) + '</p>' +
-      tipHTML(it) +
       '<div class="price"><strong>' + won(it.price) + '<span>원</span></strong>' +
         (r ? '<s>' + won(it.wasPrice) + '원</s><em>' + r + '% 할인</em>' : '') + '</div>' +
-      '<div class="specs">' + (it.specs || []).map(function (s) {
-        return '<div class="row"><span class="k">' + esc(s.label) + '</span><span class="v">' + esc(s.value) + '</span></div>';
-      }).join('') +
-        '<div class="row"><span class="k">판매처</span><span class="v">' + esc(it.channel || it.brand) + '</span></div>' +
-        (product ? '<div class="row"><span class="k">제휴 링크</span><span class="v linkv">' + esc(it.link) + '</span></div>' : '') +
-      '</div>' +
+      '<div class="ship-row"><span class="ship">' + esc(it.shipping || (product ? '배송비는 판매처 확인' : '무료배송')) + '</span></div>' +
+      tipHTML(it) +
       '<div class="cta">' +
-        '<a class="buy" href="' + esc(it.link) + '" target="_blank" rel="noopener sponsored">' + esc(ctaLabel(it, true)) + '</a>' +
+        '<a class="buy" id="buyLink" href="' + esc(it.link) + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(ctaLabel(it, true)) + ' (새 창)">보러 가기<span class="arr" aria-hidden="true">→</span></a>' +
         '<button class="copy" type="button" data-copy="' + esc(it.no) + '">번호 복사</button>' +
       '</div>' +
+      '<p class="summary">' + esc(it.summary) + '</p>' +
       '<p class="disc">' + esc(disclosureText(it)) + '</p>' +
       '<p class="checked">가격·정보 확인 ' + esc(it.checkedAt || '-') + ' · ' + (isAff(it)
-        ? esc(shopName(it)) + ' 제휴 링크로 연결됩니다. 가격·옵션은 판매처 페이지에서 최종 확인해 주세요.'
-        : (it.linkType === 'direct' ? '지금 링크는 판매처 바로가기이며,' : '지금 링크는 공식몰 바로가기이며,') + ' 제휴 링크가 연결되면 같은 번호로 자동 적용됩니다.') + '</p>';
+        ? esc(shopName(it)) + ' 제휴 링크로 연결됩니다'
+        : (it.linkType === 'direct' ? '판매처 바로가기' : '공식몰 바로가기')) + '</p>';
     sheet.hidden = false;
     document.body.style.overflow = 'hidden';
     sheet.querySelector('.panel').scrollTop = 0;
