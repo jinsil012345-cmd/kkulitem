@@ -136,7 +136,7 @@ input{font:inherit}
 .sec-head .count{font-size:12.5px;color:var(--muted);font-weight:700;white-space:nowrap}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .rchip{
-  display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:9px 13px;border-radius:999px;
   background:#fff;border:1px solid #F0DDBE;color:#6B5539;font-size:13px;font-weight:800;
   letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2;
   transition:background .12s,border-color .12s,color .12s,transform .12s;
@@ -144,9 +144,10 @@ input{font:inherit}
 .rchip:hover{background:#FFF3DF;border-color:#EBCF9F}
 .rchip:active{transform:scale(.97)}
 .rchip[aria-pressed="true"]{
-  background:linear-gradient(150deg,#FFDB7A,#FFA400);border-color:transparent;color:#241604;
-  box-shadow:0 10px 22px -14px rgba(120,70,0,.8), inset 0 0 0 1px rgba(255,255,255,.35);
+  background:linear-gradient(160deg,#4A2C1D,#3D2314);border-color:#3D2314;color:#FFFFFF;
+  box-shadow:0 10px 22px -14px rgba(26,18,7,.85), inset 0 0 0 1px rgba(255,255,255,.14);
 }
+.rchip[aria-pressed="true"]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--honey);flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
 @media (max-width:359px){.grid{grid-template-columns:1fr}}
 
@@ -191,10 +192,10 @@ input{font:inherit}
 .ship{font-size:11.5px;font-weight:800;color:var(--mint);background:#EAFAF3;padding:4px 9px;border-radius:8px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35;min-width:0;max-width:100%}
 .open{
   display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;
-  background:linear-gradient(150deg,#FFD464,#FFA400);color:#241604;
+  background:linear-gradient(160deg,#4A2C1D,#3D2314);color:#FFFFFF;
   font-size:15px;font-weight:900;letter-spacing:-.01em;padding:12px 16px;border-radius:14px;white-space:nowrap;
   margin-top:9px;box-sizing:border-box;
-  box-shadow:0 12px 24px -14px rgba(200,110,0,.85), inset 0 0 0 1px rgba(255,255,255,.35);
+  box-shadow:0 12px 24px -14px rgba(26,18,7,.85), inset 0 0 0 1px rgba(255,255,255,.12);
   transition:filter .12s,transform .12s;
 }
 .open:hover{filter:brightness(1.05)}
@@ -240,8 +241,24 @@ input{font:inherit}
 .card .price em{font-size:10.5px}
 .seller-badge{flex:none;display:inline-flex;align-items:center;padding:3px 7px;border-radius:7px;background:#FFF1D8;color:#8A5A00;font-size:10.5px;font-weight:900;line-height:1.1;white-space:nowrap;max-width:84px;overflow:hidden;text-overflow:ellipsis}
 .seller-badge.ali{background:#FFE9E2;color:#C53A14}
-.card .open-mini{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;height:38px;border-radius:11px;background:linear-gradient(150deg,#FFD464,#FFA400);color:#241604;font-size:14px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 8px 16px -12px rgba(200,110,0,.9);margin-top:2px}
-.card .open-mini .arr{font-size:15px;font-weight:900;line-height:1}
+.card .open-mini{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;height:38px;border-radius:11px;background:linear-gradient(160deg,#4A2C1D,#3D2314);color:#FFFFFF;font-size:14px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 8px 16px -12px rgba(26,18,7,.85), inset 0 0 0 1px rgba(255,255,255,.12);margin-top:2px;transition:filter .12s,transform .12s}
+.card .open-mini:hover{filter:brightness(1.14)}
+.card .open-mini:active{transform:scale(.98)}
+.card .open-mini .arr{font-size:15px;font-weight:900;line-height:1;color:#FFFFFF}
+
+/* ---------- number picker sheet ---------- */
+.num-panel{max-width:560px;padding-bottom:8px}
+.num-head{display:flex;align-items:center;gap:8px;padding:20px 58px 0 18px}
+.num-head b{font-size:27px;font-weight:900;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.num-head .num-cnt{font-size:12.5px;font-weight:900;color:#8A5A00;background:#FFF1D8;border:1px solid #FFE1A3;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.num-sub{padding:6px 18px 13px;font-size:12.5px;font-weight:600;color:var(--muted);word-break:keep-all}
+.num-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 16px 14px}
+.num-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:68px;padding:8px 4px;border-radius:16px;background:#fff;border:1.5px solid #F0DDBE;box-shadow:0 8px 18px -16px rgba(26,18,7,.55);transition:background .12s,border-color .12s,transform .12s}
+.num-tile b{font-size:26px;font-weight:900;letter-spacing:-.025em;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.num-tile span{max-width:100%;font-size:10.5px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--muted);white-space:nowrap;word-break:keep-all}
+.num-tile:hover,.num-tile:focus-visible{background:#FFF3DF;border-color:var(--honey);transform:translateY(-1px)}
+.num-tile:active{transform:scale(.97);background:#FFEBC4}
+@media (max-width:359px){.num-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.num-tile b{font-size:24px}}
 
 /* ---------- how ---------- */
 .how{margin:30px 0 0;background:#fff;border:1px solid #F3E7D6;border-radius:26px;padding:22px 20px}
@@ -291,7 +308,7 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
 .detail .seller-chip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #EADBC5;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
 .detail .seller-chip b{color:var(--ink);font-weight:900;font-size:13px}
 .cta{display:flex;gap:8px;margin-top:12px}
-.cta .buy{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:56px;border-radius:15px;background:linear-gradient(150deg,#FFD464,#FFA400);color:#241604;font-weight:900;font-size:18px;letter-spacing:-.01em;box-shadow:0 14px 26px -16px rgba(200,110,0,.9)}
+.cta .buy{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:56px;border-radius:15px;background:linear-gradient(160deg,#4A2C1D,#3D2314);color:#FFFFFF;font-weight:900;font-size:18px;letter-spacing:-.01em;box-shadow:0 14px 26px -16px rgba(26,18,7,.85), inset 0 0 0 1px rgba(255,255,255,.12)}
 .cta .buy .arr{font-size:18px;font-weight:900;line-height:1}
 .cta .copy{flex:none;width:92px;height:56px;border-radius:15px;background:#fff;border:1px solid #EADBC5;color:var(--ink);font-weight:800;font-size:13px}
 .detail .disc{margin-top:12px;font-size:10px}
@@ -330,9 +347,8 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
         <button class="go" type="submit">찾기</button>
       </form>
 
-      <div class="filters" id="rangeChips" role="group" aria-label="번호 구간 필터"></div>
+      <div class="filters" id="rangeChips" role="group" aria-label="번호 구간 선택"></div>
       <p class="hint" id="hint">영상 속 숫자 3자리를 그대로 입력해 보세요</p>
-      <div class="chips" id="chips" aria-label="번호 바로 찾기"></div>
     </div>
   </section>
 
@@ -344,8 +360,7 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty" hidden>
       <h3>이 번호는 아직 준비 중이에요</h3>
-      <p>번호를 다시 확인하시거나, 아래 번호로 찾아보세요.</p>
-      <div class="chips" id="emptyChips"></div>
+      <p>번호를 다시 확인하시거나, 위 구간 버튼에서 번호를 골라 찾아보세요.</p>
     </div>
   </section>
 
@@ -383,6 +398,17 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
 
 <div class="toast" id="toast" role="status"></div>
 
+<div class="sheet" id="numSheet" hidden>
+  <div class="backdrop" data-close-num></div>
+  <div class="panel num-panel" role="dialog" aria-modal="true" aria-labelledby="numTitle">
+    <div class="grab"></div>
+    <button class="panel-close" data-close-num aria-label="닫기">✕</button>
+    <div class="num-head"><b id="numTitle"></b><span class="num-cnt" id="numCount"></span></div>
+    <p class="num-sub">번호를 누르면 그 상품으로 바로 이동해요</p>
+    <div class="num-grid" id="numGrid"></div>
+  </div>
+</div>
+
 <script src="./items.js"></script>
 <script>
 (function () {
@@ -392,8 +418,6 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
   DATA.forEach(function (it, i) { byNo[it.no] = it; orderIndex[it.no] = i; });
   var grid = document.getElementById('grid');
   var empty = document.getElementById('empty');
-  var chips = document.getElementById('chips');
-  var emptyChips = document.getElementById('emptyChips');
   var countEl = document.getElementById('count');
   var hintEl = document.getElementById('hint');
   var input = document.getElementById('q');
@@ -403,38 +427,66 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
   var DEF_DISC = '제휴 활동의 일환으로 수수료를 제공받을 수 있습니다.';
   var lastFocus = null;
   var rangeChips = document.getElementById('rangeChips');
-  var activeRange = null;
-  // 20개 단위 번호 구간을 데이터에서 동적 생성 (새 번호가 붙으면 180~199 등 자동 추가)
-  var RANGES = (function () {
-    var map = {};
-    DATA.forEach(function (it) {
-      var n = numNo(it);
-      if (!n) return;
-      var key = Math.floor(n / 20) * 20;
-      if (!map[key]) map[key] = { key: key, low: n, high: n };
-      if (n < map[key].low) map[key].low = n;
-      if (n > map[key].high) map[key].high = n;
-    });
-    return Object.keys(map).map(function (k) {
-      var b = map[k];
-      return { key: b.key, low: b.key === 100 ? 101 : (b.key === 0 ? b.low : b.key), high: b.key + 19 };
-    }).sort(function (a, b) { return b.key - a.key; });
-  })();
-
-  function rangeLabel(r) { return r.low + '~' + r.high; }
-
-  function renderRangeChips() {
-    rangeChips.innerHTML =
-      '<button type="button" class="rchip" data-range="all" aria-pressed="' + (!activeRange) + '">전체</button>' +
-      RANGES.map(function (r) {
-        return '<button type="button" class="rchip" data-range="' + r.key + '" aria-pressed="' + (!!activeRange && activeRange.key === r.key) + '">' + esc(rangeLabel(r)) + '</button>';
-      }).join('');
+  var numSheet = document.getElementById('numSheet');
+  var numTitle = document.getElementById('numTitle');
+  var numCount = document.getElementById('numCount');
+  var numGrid = document.getElementById('numGrid');
+  // 번호 구간 5개 (첫 구간 200~214가 기본 선택)
+  var RANGES = [
+    { key: '200-214', low: 200, high: 214 },
+    { key: '175-199', low: 175, high: 199 },
+    { key: '150-174', low: 150, high: 174 },
+    { key: '125-149', low: 125, high: 149 },
+    { key: '101-124', low: 101, high: 124 }
+  ];
+  var activeRange = RANGES[0];
+  // 번호 선택 팝업의 번호 칸 아래 짧은 분류 라벨 (2~4글자, 97종 전수)
+  var SHORT_LABEL = {
+    '101': '전기요', '102': '찜질기', '103': '온열방석', '104': '접시정리',
+    '105': '트레이', '106': '계란보관', '107': '식빵', '108': '설거지솔',
+    '109': 'AI노트', '110': '초퍼', '111': '실링기', '112': '진공포장',
+    '113': '디스펜서', '114': '틈새솔', '115': '믹서기', '116': '신발정리',
+    '117': '바구니', '118': '펫브러시', '119': '손난로', '120': '신발건조',
+    '121': '온풍기', '122': '가습기', '123': '머그워머', '124': '온열매트',
+    '125': '숨숨집', '126': '숨숨집', '127': '파티션', '128': '이동책상',
+    '129': '블라인드', '130': '브러시', '131': '온수기', '132': '수납함',
+    '133': '폴딩컵', '134': '라벨기', '135': '보조화면', '136': '홀로그램',
+    '138': '스노우볼', '139': '잉어조명', '141': '레이저', '142': '드라이룸',
+    '143': '발세척기', '144': '발바닥', '145': '산책볼', '146': '안전문',
+    '147': '압력밥솥', '148': '양념통', '149': '양념통', '150': '자동변기',
+    '151': '삼각대', '152': 'C형협탁', '153': '캠핑난로', '154': '청소기',
+    '155': '슬라이서', '156': '그라인더', '157': '쌀통', '158': '청소솔',
+    '159': '뚜껑거치', '160': '충전기', '161': '충전기', '162': '충전기',
+    '163': '피규어등', '164': '과자집게', '165': '자석도마', '166': '세탁기',
+    '167': '봉투걸이', '168': '도마', '169': '도마', '170': '쌀통',
+    '171': '협탁', '172': '픽셀보드', '173': '액자', '174': '우주인등',
+    '175': '탁상시계', '176': '무드등', '177': '충전센터', '178': '충전기',
+    '179': 'AI로봇', '180': '달조명', '182': '피규어', '183': '부상전구',
+    '184': 'AI로봇', '187': '이어폰', '188': '마이크', '189': '키보드',
+    '193': '무드등', '195': '무드등', '196': '마우스', '197': '로봇조명',
+    '198': '커피머신', '200': '충전기', '202': '패브릭', '203': '식기세척',
+    '204': '라벨기', '211': '폰그립', '212': '컵세척기', '213': '에어건',
+    '214': '에어건'
+  };
+  function shortLabel(it) {
+    if (SHORT_LABEL[it.no]) return SHORT_LABEL[it.no];
+    var c = String(it.category || '').split(/[·\/]/).pop().trim();
+    return c || '';
   }
 
+  function rangeLabel(r) { return r.low + '~' + r.high; }
   function inRange(it) {
-    if (!activeRange) return true;
     var n = numNo(it);
-    return n > 0 && Math.floor(n / 20) * 20 === activeRange.key;
+    return !!activeRange && n >= activeRange.low && n <= activeRange.high;
+  }
+  function rangeItems(r) {
+    return DATA.filter(function (it) { var n = numNo(it); return n >= r.low && n <= r.high; });
+  }
+
+  function renderRangeChips() {
+    rangeChips.innerHTML = RANGES.map(function (r) {
+      return '<button type="button" class="rchip" data-range="' + r.key + '" aria-pressed="' + (!!activeRange && activeRange.key === r.key) + '">' + esc(rangeLabel(r)) + '</button>';
+    }).join('');
   }
 
   // 검색 시 번호 일치 항목 우선 (0: 정확 일치, 1: 번호 앞자리 일치, 2: 숫자 토큰 불일치, 0: 숫자 없는 검색어)
@@ -530,11 +582,6 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
 
   function render() {
     grid.innerHTML = DATA.map(cardHTML).join('');
-    var chipHTML = DATA.map(function (it) {
-      return '<button type="button" class="chip" data-jump="' + esc(it.no) + '"><b>' + esc(it.no) + '</b>' + esc(it.category || it.name) + '</button>';
-    }).join('');
-    chips.innerHTML = chipHTML;
-    emptyChips.innerHTML = chipHTML;
     renderRangeChips();
   }
 
@@ -557,7 +604,8 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
     var matched = [];
     Array.prototype.forEach.call(grid.children, function (el) {
       var it = byNo[el.dataset.no];
-      var ok = !!it && inRange(it) && match(it, q);
+      // 검색어가 있으면 구간을 무시하고 전체 97종에서 즉시 검색
+      var ok = !!it && (q ? match(it, q) : inRange(it));
       el.hidden = !ok;
       el.classList.remove('hit');
       if (ok) matched.push({ el: el, rank: numberRank(it, q), idx: orderIndex[it.no] });
@@ -569,7 +617,7 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
     var first = shown ? matched[0].el : null;
     empty.hidden = shown !== 0;
     countEl.textContent = q
-      ? '검색 결과 ' + shown + '개' + (activeRange ? ' · ' + rangeLabel(activeRange) : '')
+      ? '검색 결과 ' + shown + '개'
       : (activeRange ? rangeLabel(activeRange) + ' · ' + shown + '종' : '전체 ' + DATA.length + '종');
     hintEl.textContent = q
       ? (shown ? '아래 카드를 눌러 상세 정보를 확인하세요' : '일치하는 번호가 없어요. 다른 번호로 찾아보세요')
@@ -579,6 +627,44 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
       first.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
     return first;
+  }
+
+  function openNumSheet(r) {
+    var items = rangeItems(r);
+    numTitle.textContent = rangeLabel(r);
+    numCount.textContent = items.length + '종';
+    numGrid.innerHTML = items.map(function (it) {
+      return '<button type="button" class="num-tile" data-pick="' + esc(it.no) + '" aria-label="' + esc(it.no + '번 ' + it.name + '으로 이동') + '">' +
+        '<b>' + esc(it.no) + '</b><span>' + esc(shortLabel(it)) + '</span></button>';
+    }).join('');
+    numSheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var panel = numSheet.querySelector('.panel');
+    if (panel) panel.scrollTop = 0;
+  }
+
+  function closeNumSheet() {
+    if (numSheet.hidden) return;
+    numSheet.hidden = true;
+    if (sheet.hidden) document.body.style.overflow = '';
+  }
+
+  function jumpToCard(no) {
+    var it = byNo[no];
+    if (!it) return;
+    if (input.value) input.value = '';
+    if (!inRange(it)) {
+      var n = numNo(it);
+      activeRange = RANGES.filter(function (r) { return n >= r.low && n <= r.high; })[0] || activeRange;
+      renderRangeChips();
+    }
+    apply('');
+    var card = document.getElementById('card-' + no);
+    if (!card) return;
+    card.classList.add('hit');
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    clearTimeout(jumpToCard._t);
+    jumpToCard._t = setTimeout(function () { card.classList.remove('hit'); }, 2400);
   }
 
   function openDetail(no) {
@@ -624,7 +710,6 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
   // events
   document.getElementById('searchForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    if (activeRange) { activeRange = null; renderRangeChips(); }
     var first = apply(input.value, { highlight: true });
     if (first) {
       var cat = document.querySelector('.catalog');
@@ -632,7 +717,6 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
     }
   });
   input.addEventListener('input', function () {
-    if (activeRange) { activeRange = null; renderRangeChips(); }
     apply(input.value);
   });
 
@@ -651,20 +735,23 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
     var rangeBtn = e.target.closest('[data-range]');
     if (rangeBtn) {
       var rv = rangeBtn.dataset.range;
-      activeRange = rv === 'all' ? null : (RANGES.filter(function (r) { return String(r.key) === rv; })[0] || null);
-      var wasBlank = !input.value;
+      activeRange = RANGES.filter(function (r) { return r.key === rv; })[0] || RANGES[0];
       input.value = '';
       renderRangeChips();
       apply('');
-      if (wasBlank) {
-        var cat = document.querySelector('.catalog');
-        if (cat && cat.getBoundingClientRect().top > 4) cat.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      openNumSheet(activeRange);
       return;
     }
+    var pick = e.target.closest('[data-pick]');
+    if (pick) {
+      var pickNo = pick.dataset.pick;
+      closeNumSheet();
+      jumpToCard(pickNo);
+      return;
+    }
+    if (e.target.closest('[data-close-num]')) { closeNumSheet(); return; }
     var jump = e.target.closest('[data-jump]');
     if (jump) {
-      if (activeRange) { activeRange = null; renderRangeChips(); }
       input.value = jump.dataset.jump;
       apply(input.value, { highlight: true });
       var cat2 = document.querySelector('.catalog');
@@ -680,7 +767,11 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
       } else { showToast(txt + '번'); }
     }
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) closeDetail(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!numSheet.hidden) { closeNumSheet(); return; }
+    if (!sheet.hidden) closeDetail();
+  });
 
   // init
   render();
