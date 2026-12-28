@@ -219,6 +219,30 @@ input{font:inherit}
 .empty .chip{background:#FFF3DF;border-color:#F0DDBE;color:#6B5539}
 .empty .chip b{color:var(--honey-deep)}
 
+/* ---------- compact horizontal list ---------- */
+@media (max-width:719px){.catalog{padding-left:12px;padding-right:12px}}
+.grid{display:flex;flex-direction:column;gap:10px}
+@media (min-width:720px){.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.card{display:flex;flex-direction:row;align-items:center;gap:10px;padding:9px;border-radius:18px;background:#fff;border:1px solid #F3E7D6;box-shadow:var(--shadow-card);min-width:0}
+.card:hover{transform:translateY(-2px)}
+.card .thumb{flex:none;width:clamp(112px,31vw,120px);height:clamp(112px,31vw,120px);aspect-ratio:auto;border-radius:14px;overflow:hidden;background:#F6EFE3}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:0;gap:4px;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.num-badge{align-self:flex-start;display:inline-flex;align-items:baseline;gap:3px;background:linear-gradient(150deg,#FFDB7A,#FFA400);color:#241604;padding:2px 8px 3px;border-radius:8px;font-weight:900;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.num-badge i{font-style:normal;font-size:8.5px;letter-spacing:.05em;opacity:.75}
+.num-badge b{font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.card .name{font-size:14px;line-height:1.3;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.card .p-row{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:nowrap}
+.card .price{margin-top:0;gap:4px;flex-wrap:nowrap;min-width:0}
+.card .price strong{font-size:17px}
+.card .price strong span{font-size:11.5px}
+.card .price s{font-size:10.5px}
+.card .price em{font-size:10.5px}
+.seller-badge{flex:none;display:inline-flex;align-items:center;padding:3px 7px;border-radius:7px;background:#FFF1D8;color:#8A5A00;font-size:10.5px;font-weight:900;line-height:1.1;white-space:nowrap;max-width:84px;overflow:hidden;text-overflow:ellipsis}
+.seller-badge.ali{background:#FFE9E2;color:#C53A14}
+.card .open-mini{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;height:38px;border-radius:11px;background:linear-gradient(150deg,#FFD464,#FFA400);color:#241604;font-size:14px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 8px 16px -12px rgba(200,110,0,.9);margin-top:2px}
+.card .open-mini .arr{font-size:15px;font-weight:900;line-height:1}
+
 /* ---------- how ---------- */
 .how{margin:30px 0 0;background:#fff;border:1px solid #F3E7D6;border-radius:26px;padding:22px 20px}
 .how h2{font-size:17px;font-weight:900;letter-spacing:-.03em;margin-bottom:14px}
@@ -255,24 +279,22 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
 .panel .grab{width:44px;height:4px;border-radius:999px;background:#E4D3BB;margin:8px auto 10px}
 .panel-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:999px;background:rgba(26,18,7,.7);color:#fff;font-size:17px;display:grid;place-items:center;z-index:2}
 .detail{padding:0 14px 16px}
-.detail .hero-img{position:relative;border-radius:16px;overflow:hidden;background:#F3EADB;height:clamp(150px,46vw,210px);margin-top:2px}
+.detail .hero-img{position:relative;border-radius:16px;overflow:hidden;background:#F3EADB;height:clamp(170px,56vw,240px);margin-top:2px}
 .detail .hero-img img{width:100%;height:100%;object-fit:contain;padding:4px}
 .detail .badge{top:10px;left:10px}
 .detail .badge b{font-size:22px}
 .detail .plat{left:10px;bottom:10px}
-.detail h3{font-size:18px;font-weight:900;letter-spacing:-.03em;margin-top:5px;line-height:1.3;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.detail .brand{margin-top:4px}
-.detail .summary{font-size:13px;margin-top:4px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.detail .tip{margin-top:6px;font-size:12.5px;padding:7px 9px}
-.detail .ship-row{margin-top:6px}
-.detail .ship-row .ship{display:inline-block}
-.detail .price{margin-top:5px}
-.detail .price strong{font-size:25px}
-.cta{display:flex;gap:8px;margin-top:9px}
-.cta .buy{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:54px;border-radius:15px;background:linear-gradient(150deg,#FFD464,#FFA400);color:#241604;font-weight:900;font-size:17px;letter-spacing:-.01em;box-shadow:0 14px 26px -16px rgba(200,110,0,.9)}
-.cta .buy .arr{font-size:17px;font-weight:900;line-height:1}
-.cta .copy{flex:none;width:92px;height:54px;border-radius:15px;background:#fff;border:1px solid #EADBC5;color:var(--ink);font-weight:800;font-size:13px}
-.detail .disc{margin-top:9px;font-size:10px}
+.detail h3{font-size:19px;font-weight:900;letter-spacing:-.03em;margin-top:8px;line-height:1.3;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.detail .d-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.detail .price{margin-top:0}
+.detail .price strong{font-size:26px}
+.detail .seller-chip{flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #EADBC5;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.detail .seller-chip b{color:var(--ink);font-weight:900;font-size:13px}
+.cta{display:flex;gap:8px;margin-top:12px}
+.cta .buy{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:56px;border-radius:15px;background:linear-gradient(150deg,#FFD464,#FFA400);color:#241604;font-weight:900;font-size:18px;letter-spacing:-.01em;box-shadow:0 14px 26px -16px rgba(200,110,0,.9)}
+.cta .buy .arr{font-size:18px;font-weight:900;line-height:1}
+.cta .copy{flex:none;width:92px;height:56px;border-radius:15px;background:#fff;border:1px solid #EADBC5;color:var(--ink);font-weight:800;font-size:13px}
+.detail .disc{margin-top:12px;font-size:10px}
 .detail .checked{font-size:10.5px;color:#A89883;margin-top:4px}
 
 /* toast */
@@ -489,26 +511,19 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
 
   function cardHTML(it) {
     var r = rate(it);
-    var product = isAli(it);
     return '<article class="card" id="card-' + esc(it.no) + '" data-no="' + esc(it.no) + '" data-platform="' + esc(platformOf(it)) + '" tabindex="0" role="button" aria-label="' + esc(it.no + '번 ' + it.name + ' 상세 보기') + '">' +
       '<div class="thumb">' +
         '<img src="' + esc(it.image) + '" alt="' + esc(it.name + ' 제품 사진') + '" loading="lazy" width="750" height="750">' +
-        '<span class="badge"><i>NO.</i><b>' + esc(it.no) + '</b></span>' +
-        (it.category ? '<span class="cat">' + esc(it.category) + '</span>' : '') +
-        platHTML(it) +
       '</div>' +
       '<div class="body">' +
-        '<p class="brand" title="' + esc(it.brand) + '">' + esc(it.brand) + '</p>' +
+        '<span class="num-badge"><i>NO.</i><b>' + esc(it.no) + '</b></span>' +
         '<h3 class="name">' + esc(it.name) + '</h3>' +
-        '<p class="summary">' + esc(it.summary) + '</p>' +
-        tipHTML(it) +
-        '<div class="price"><strong>' + won(it.price) + '<span>원</span></strong>' +
-          (r ? '<s>' + won(it.wasPrice) + '원</s><em>' + r + '%</em>' : '') + '</div>' +
-        '<div class="foot">' +
-          '<span class="ship">' + esc(it.shipping || (product ? '배송비는 판매처 확인' : '무료배송')) + '</span>' +
+        '<div class="p-row">' +
+          '<div class="price"><strong>' + won(it.price) + '<span>원</span></strong>' +
+            (r ? '<s>' + won(it.wasPrice) + '원</s><em>' + r + '%</em>' : '') + '</div>' +
+          '<span class="seller-badge' + (isAli(it) ? ' ali' : '') + '">' + esc(shopName(it)) + '</span>' +
         '</div>' +
-        '<a class="open" href="' + esc(it.link) + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(ctaLabel(it, false)) + ' (새 창)">' + esc(ctaLabel(it, false)) + '<span class="arr" aria-hidden="true">→</span></a>' +
-        '<p class="disc">' + esc(disclosureText(it)) + '</p>' +
+        '<a class="open-mini" href="' + esc(it.link) + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(ctaLabel(it, false)) + ' (새 창)">보러 가기<span class="arr" aria-hidden="true">›</span></a>' +
       '</div>' +
     '</article>';
   }
@@ -575,21 +590,18 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
     detail.innerHTML =
       '<div class="hero-img"><img src="' + esc(it.image) + '" alt="' + esc(it.name + ' 제품 사진') + '">' +
         '<span class="badge"><i>NO.</i><b>' + esc(it.no) + '</b></span>' + platHTML(it) + '</div>' +
-      '<p class="brand">' + esc(it.brand) + '</p>' +
       '<h3 id="dName">' + esc(it.name) + '</h3>' +
-      '<div class="price"><strong>' + won(it.price) + '<span>원</span></strong>' +
-        (r ? '<s>' + won(it.wasPrice) + '원</s><em>' + r + '% 할인</em>' : '') + '</div>' +
-      '<div class="ship-row"><span class="ship">' + esc(it.shipping || (product ? '배송비는 판매처 확인' : '무료배송')) + '</span></div>' +
-      tipHTML(it) +
+      '<div class="d-row">' +
+        '<div class="price"><strong>' + won(it.price) + '<span>원</span></strong>' +
+          (r ? '<s>' + won(it.wasPrice) + '원</s><em>' + r + '% 할인</em>' : '') + '</div>' +
+        '<span class="seller-chip">판매처 <b>' + esc(shopName(it)) + '</b></span>' +
+      '</div>' +
       '<div class="cta">' +
         '<a class="buy" id="buyLink" href="' + esc(it.link) + '" target="_blank" rel="noopener sponsored" aria-label="' + esc(ctaLabel(it, true)) + ' (새 창)">보러 가기<span class="arr" aria-hidden="true">→</span></a>' +
         '<button class="copy" type="button" data-copy="' + esc(it.no) + '">번호 복사</button>' +
       '</div>' +
-      '<p class="summary">' + esc(it.summary) + '</p>' +
       '<p class="disc">' + esc(disclosureText(it)) + '</p>' +
-      '<p class="checked">가격·정보 확인 ' + esc(it.checkedAt || '-') + ' · ' + (isAff(it)
-        ? esc(shopName(it)) + ' 제휴 링크로 연결됩니다'
-        : (it.linkType === 'direct' ? '판매처 바로가기' : '공식몰 바로가기')) + '</p>';
+      '<p class="checked">가격·정보 확인 ' + esc(it.checkedAt || '-') + '</p>';
     sheet.hidden = false;
     document.body.style.overflow = 'hidden';
     sheet.querySelector('.panel').scrollTop = 0;
@@ -615,8 +627,8 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
     if (activeRange) { activeRange = null; renderRangeChips(); }
     var first = apply(input.value, { highlight: true });
     if (first) {
-      var el = first;
-      setTimeout(function () { openDetail(el.dataset.no); }, 220);
+      var cat = document.querySelector('.catalog');
+      if (cat && cat.getBoundingClientRect().top < 0) cat.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   });
   input.addEventListener('input', function () {
@@ -654,8 +666,9 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
     if (jump) {
       if (activeRange) { activeRange = null; renderRangeChips(); }
       input.value = jump.dataset.jump;
-      var first = apply(input.value, { highlight: true });
-      if (first) setTimeout(function () { openDetail(first.dataset.no); }, 240);
+      apply(input.value, { highlight: true });
+      var cat2 = document.querySelector('.catalog');
+      if (cat2) cat2.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
     if (e.target.closest('[data-close]')) closeDetail();
@@ -673,8 +686,12 @@ footer{padding:26px 0 44px;color:var(--muted);font-size:12px}
   render();
   var params = new URLSearchParams(location.search);
   var initial = params.get('q') || (location.hash ? location.hash.slice(1) : '');
-  if (initial) { input.value = initial; apply(initial, { highlight: true }); }
-  else apply('');
+  if (initial) {
+    input.value = initial;
+    apply(initial, { highlight: true });
+    var cat0 = document.querySelector('.catalog');
+    if (cat0) cat0.scrollIntoView({ block: 'start' });
+  } else apply('');
 })();
 </script>
 </body>
